@@ -5,9 +5,9 @@ require_once __DIR__ . '/vendor/autoload.php';
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();
 
-$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$page = $_GET['page'] ?? 'accueil';
 // faire le switch après
-switch (trim($path, '/')) {
+switch ($page) {
     case 'accueil':
         require_once __DIR__ . '/controllers/homeController.php';
         break;
